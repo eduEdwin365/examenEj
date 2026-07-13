@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Los Simpson</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --simpson-yellow: #ffd93d;
+        --simpson-blue: #5ca9ff;
+        --ink: #1f2a44;
+        --surface: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Inter', sans-serif;
+        color: var(--ink);
+        background: linear-gradient(180deg, #e9f5ff 0%, #fff7c2 100%);
+      }
+
+      header {
+        text-align: center;
+        padding: 2.5rem 1rem 1.5rem;
+      }
+
+      h1 {
+        margin: 0;
+        color: #0e56a8;
+        font-size: clamp(2rem, 5vw, 3rem);
+      }
+
+      .subtitle {
+        margin: 0.5rem 0 0;
+        font-size: 1rem;
+      }
+
+      .characters-grid {
+        width: min(1100px, 92%);
+        margin: 0 auto 2.5rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1rem;
+      }
+
+      .card {
+        border: 2px solid rgba(14, 86, 168, 0.12);
+        border-radius: 16px;
+        padding: 1rem;
+        background: var(--surface);
+        box-shadow: 0 8px 18px rgba(14, 86, 168, 0.08);
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .card:hover {
+        transform: scale(1.02);
+        box-shadow: 0 12px 24px rgba(14, 86, 168, 0.16);
+      }
+
+      .avatar {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        display: block;
+        border-radius: 12px;
+      }
+
+      .card h2 {
+        margin: 0.9rem 0 0.5rem;
+        font-size: 1.2rem;
+      }
+
+      .card p {
+        margin: 0;
+        line-height: 1.45;
+      }
+
+      .extra {
+        margin-top: 0.65rem;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.25s ease, opacity 0.25s ease;
+      }
+
+      .card.expanded {
+        border-color: rgba(14, 86, 168, 0.35);
+        background: #f7fbff;
+      }
+
+      .card.expanded .extra {
+        max-height: 120px;
+        opacity: 1;
+      }
+
+      @media (max-width: 600px) {
+        header {
+          padding-top: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Los Simpson</h1>
+      <p class="subtitle">Una familia amarilla, divertida y totalmente inolvidable.</p>
+    </header>
+
+    <main class="characters-grid" id="charactersGrid">
+      <article class="card" tabindex="0">
+        <svg class="avatar" viewBox="0 0 320 200" aria-hidden="true">
+          <rect width="320" height="200" fill="#5ca9ff" />
+          <circle cx="160" cy="100" r="62" fill="#ffd93d" />
+          <text x="160" y="112" text-anchor="middle" font-size="42" fill="#1f2a44" font-weight="700">H</text>
+        </svg>
+        <h2>Homer</h2>
+        <p>Impulsivo, glotón y muy espontáneo. Aunque suele meterse en problemas, quiere mucho a su familia.</p>
+        <p class="extra">Le encantan las rosquillas y siempre encuentra formas creativas (y caóticas) de resolver las cosas.</p>
+      </article>
+
+      <article class="card" tabindex="0">
+        <svg class="avatar" viewBox="0 0 320 200" aria-hidden="true">
+          <rect width="320" height="200" fill="#5ca9ff" />
+          <circle cx="160" cy="100" r="62" fill="#ffd93d" />
+          <text x="160" y="112" text-anchor="middle" font-size="42" fill="#1f2a44" font-weight="700">M</text>
+        </svg>
+        <h2>Marge</h2>
+        <p>Paciente, protectora y con gran sentido moral. Es el equilibrio de la familia en casi cualquier situación.</p>
+        <p class="extra">Su calma y su empatía la convierten en la voz de la razón en Springfield.</p>
+      </article>
+
+      <article class="card" tabindex="0">
+        <svg class="avatar" viewBox="0 0 320 200" aria-hidden="true">
+          <rect width="320" height="200" fill="#5ca9ff" />
+          <circle cx="160" cy="100" r="62" fill="#ffd93d" />
+          <text x="160" y="112" text-anchor="middle" font-size="42" fill="#1f2a44" font-weight="700">B</text>
+        </svg>
+        <h2>Bart</h2>
+        <p>Travieso, rebelde y lleno de energía. Siempre está buscando nuevas bromas y aventuras.</p>
+        <p class="extra">Aunque desafía las reglas, también demuestra valentía y lealtad cuando importa.</p>
+      </article>
+
+      <article class="card" tabindex="0">
+        <svg class="avatar" viewBox="0 0 320 200" aria-hidden="true">
+          <rect width="320" height="200" fill="#5ca9ff" />
+          <circle cx="160" cy="100" r="62" fill="#ffd93d" />
+          <text x="160" y="112" text-anchor="middle" font-size="42" fill="#1f2a44" font-weight="700">L</text>
+        </svg>
+        <h2>Lisa</h2>
+        <p>Inteligente, idealista y muy curiosa. Destaca por su amor a la música y su pensamiento crítico.</p>
+        <p class="extra">Siempre busca hacer lo correcto y defender causas justas en su comunidad.</p>
+      </article>
+
+      <article class="card" tabindex="0">
+        <svg class="avatar" viewBox="0 0 320 200" aria-hidden="true">
+          <rect width="320" height="200" fill="#5ca9ff" />
+          <circle cx="160" cy="100" r="62" fill="#ffd93d" />
+          <text x="160" y="112" text-anchor="middle" font-size="42" fill="#1f2a44" font-weight="700">G</text>
+        </svg>
+        <h2>Maggie</h2>
+        <p>Silenciosa, observadora y sorprendentemente astuta. Su ternura contrasta con su gran determinación.</p>
+        <p class="extra">Aunque no habla, suele reaccionar con ingenio y protagoniza momentos inesperados.</p>
+      </article>
+    </main>
+
+    <script>
+      const cards = document.querySelectorAll('.card');
+
+      cards.forEach((card) => {
+        const toggleCard = () => card.classList.toggle('expanded');
+
+        card.addEventListener('click', toggleCard);
+        card.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            toggleCard();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
